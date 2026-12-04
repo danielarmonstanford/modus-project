@@ -110,6 +110,14 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
+    .nav.over-guide-banner,
+    .nav.is-scrolled.over-guide-banner {
+      background: rgba(240,232,213,0.72);
+      border-color: rgba(212,168,75,0.34);
+      box-shadow: 0 1px 0 rgba(12,9,6,0.12);
+      backdrop-filter: blur(14px) saturate(0.9);
+      -webkit-backdrop-filter: blur(14px) saturate(0.9);
+    }
 
     /* ── Hero ── */
     .hero-methodology {
@@ -255,6 +263,160 @@
       letter-spacing: var(--track-tight);
     }
 
+    /* ── Guide CTA ── */
+    .guide-cta {
+      background: #0c0a08;
+      color: var(--cream);
+      padding: 0 0 var(--space-10);
+      border-top: 0.5px solid rgba(212,168,75,0.35);
+      border-bottom: 0.5px solid rgba(212,168,75,0.35);
+    }
+    .guide-cta-banner {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: clamp(620px,72vw,900px);
+      overflow: hidden;
+      background:
+        linear-gradient(90deg,rgba(8,7,5,0.5),rgba(8,7,5,0.05) 50%,rgba(8,7,5,0.5)),
+        url('/assets/images/the-index-command-premium-banner.png') center 56% / cover no-repeat,
+        #100c08;
+      border-bottom: 0.5px solid rgba(212,168,75,0.38);
+    }
+    .guide-cta-banner img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+      box-sizing: border-box;
+      padding-top: var(--nav-h,64px);
+      filter: drop-shadow(0 0 42px rgba(0,0,0,0.32));
+      transition: transform 1s cubic-bezier(0.16,1,0.3,1), filter 0.45s ease;
+    }
+    .guide-cta-banner::after {
+      content: 'Enter the system  →';
+      position: absolute;
+      right: var(--gutter);
+      bottom: var(--space-4);
+      padding: 0.8rem 1rem;
+      border: 0.5px solid rgba(240,232,213,0.65);
+      background: rgba(8,7,5,0.7);
+      color: var(--cream);
+      font-family: var(--font-ui);
+      font-size: var(--text-micro);
+      letter-spacing: var(--track-wider);
+      text-transform: uppercase;
+      backdrop-filter: blur(7px);
+    }
+    html[lang="fr"] .guide-cta-banner::after { content: 'Entrer dans le système  →'; }
+    .guide-cta-banner:hover img,
+    .guide-cta-banner:focus-visible img {
+      transform: scale(1.025);
+      filter: brightness(1.05);
+    }
+    .guide-cta-inner {
+      max-width: var(--max-content);
+      margin: var(--space-8) auto 0;
+      padding: 0 var(--gutter);
+      display: grid;
+      grid-template-columns: minmax(0,0.92fr) minmax(420px,1.08fr);
+      gap: var(--space-8);
+      align-items: center;
+    }
+    .guide-cta-gallery {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: var(--space-2);
+    }
+    .guide-cta-visual {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      border: 0.5px solid rgba(212,168,75,0.38);
+      background: #080705;
+    }
+    .guide-cta-visual img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 43%;
+      transform: scale(1.012);
+      transition: transform 0.7s cubic-bezier(0.16,1,0.3,1), filter 0.4s ease;
+    }
+    .guide-cta-visual::after {
+      content: 'View the guide';
+      position: absolute;
+      right: 1rem;
+      bottom: 1rem;
+      padding: 0.7rem 0.9rem;
+      border: 0.5px solid rgba(240,232,213,0.65);
+      background: rgba(8,7,5,0.76);
+      color: var(--cream);
+      font-family: var(--font-ui);
+      font-size: var(--text-micro);
+      letter-spacing: var(--track-wider);
+      text-transform: uppercase;
+      backdrop-filter: blur(7px);
+    }
+    html[lang="fr"] .guide-cta-visual::after { content: 'Voir le guide'; }
+    .guide-cta-visual:hover img,
+    .guide-cta-visual:focus-visible img {
+      transform: scale(1.045);
+      filter: brightness(1.06);
+    }
+    .guide-cta-content {
+      max-width: 720px;
+    }
+    .guide-cta-kicker {
+      font-family: var(--font-ui);
+      font-size: var(--text-micro);
+      letter-spacing: var(--track-widest);
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: var(--space-3);
+    }
+    .guide-cta h2 {
+      font-family: 'Lovine','Cormorant Garamond',Georgia,serif;
+      font-size: clamp(42px,6vw,82px);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 0.96;
+      color: var(--cream);
+      margin: 0 0 var(--space-4);
+    }
+    .guide-cta-copy {
+      max-width: 720px;
+      font-family: var(--font-editorial);
+      font-size: clamp(18px,2vw,23px);
+      line-height: 1.55;
+      color: rgba(240,232,213,0.78);
+    }
+    .guide-cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      width: 100%;
+      padding: 1.25rem 1.4rem;
+      border: 0.5px solid var(--gold);
+      color: var(--cream);
+      font-family: var(--font-ui);
+      font-size: var(--text-micro);
+      letter-spacing: var(--track-wider);
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s ease, color 0.25s ease;
+      margin-top: var(--space-5);
+    }
+    .guide-cta-button:hover,
+    .guide-cta-button:focus-visible {
+      background: var(--gold);
+      color: #0c0a08;
+    }
+
     /* ── SEERKA footer note ── */
     .footer-seerka {
       width: 100%;
@@ -301,6 +463,15 @@
       /* Pull quote: left border readable */
       .methodology-pull { padding: var(--space-2) var(--space-3); }
       .methodology-pull p { font-size: clamp(1.1rem, 4vw, 1.4rem); }
+
+      .guide-cta { padding-bottom: var(--space-8); }
+      .guide-cta-banner { height: auto; aspect-ratio: 1122 / 1402; }
+      .guide-cta-banner img { object-fit:cover; object-position: center; filter:none; padding-top:var(--nav-h,64px); }
+      .guide-cta-banner::after { right: 0.75rem; bottom: 0.75rem; }
+      .guide-cta-inner { grid-template-columns: 1fr; gap: var(--space-5); margin-top:var(--space-6); }
+      .guide-cta-gallery { grid-template-columns: 1fr; gap:var(--space-2); }
+      .guide-cta-visual { aspect-ratio: 4 / 5; }
+      .guide-cta-visual::after { right: 0.75rem; bottom: 0.75rem; }
 
       /* MODUS Index component: full width */
       .section-narrow [style*="inline-block"] { display: block !important; }
@@ -639,6 +810,31 @@
       </div>
     </section>
 
+    <!-- ── The Index Luxury System ── -->
+    <section class="guide-cta" aria-labelledby="guide-title">
+      <a class="guide-cta-banner" href="https://payhip.com/b/4jMt9" target="_blank" rel="noopener" aria-label="Enter The Index Luxury System on Payhip">
+        <img src="/assets/images/the-index-command-premium-banner.png" alt="A woman in a black gown standing in a monumental golden architectural hall beneath the words Command Premium" loading="lazy" width="1122" height="1402">
+      </a>
+      <div class="guide-cta-inner">
+        <div class="guide-cta-content">
+          <p class="guide-cta-kicker" data-en="The practice behind the eye" data-fr="La pratique derrière le regard">The practice behind the eye</p>
+          <h2 id="guide-title" data-en="Train your eye." data-fr="Éduquez votre regard.">Train your eye.</h2>
+          <p class="guide-cta-copy" data-en="The public MODUS Index shows how the publication assesses what it covers. The Index Luxury System teaches you how to build and apply your own discipline of discernment — through Craft Intelligence, Editorial Restraint, Contextual Authority, Sensory Coherence, and Temporal Intelligence. Five independent axes. One consistent standard." data-fr="L'Index MODUS public montre comment la publication évalue ce qu'elle couvre. The Index Luxury System vous apprend à construire et à appliquer votre propre discipline de discernement — par l'Intelligence artisanale, la Retenue éditoriale, l'Autorité contextuelle, la Cohérence sensorielle et l'Intelligence temporelle. Cinq axes indépendants. Une norme cohérente.">The public MODUS Index shows how the publication assesses what it covers. <em>The Index Luxury System</em> teaches you how to build and apply your own discipline of discernment — through Craft Intelligence, Editorial Restraint, Contextual Authority, Sensory Coherence, and Temporal Intelligence. Five independent axes. One consistent standard.</p>
+          <a class="guide-cta-button" href="https://payhip.com/b/4jMt9" target="_blank" rel="noopener" aria-label="Acquire The Index Luxury System on Payhip">
+            <span data-en="Acquire the guide" data-fr="Acquérir le guide">Acquire the guide</span><span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+        <div class="guide-cta-gallery" aria-label="The Index Luxury System preview">
+          <a class="guide-cta-visual" href="https://payhip.com/b/4jMt9" target="_blank" rel="noopener" aria-label="View The Index Luxury System on Payhip">
+            <img src="/assets/images/the-index-luxury-system-editorial.png" alt="The Index Luxury System by MODUS presented in a sunlit architectural interior" loading="lazy" width="941" height="1672">
+          </a>
+          <a class="guide-cta-visual" href="https://payhip.com/b/4jMt9" target="_blank" rel="noopener" aria-label="Preview the Build Your Own Index worksheets on Payhip">
+            <img src="/assets/images/the-index-build-your-own-preview.png" alt="Build Your Own Index workbook preview with practical worksheets and a 30-day activation" loading="lazy" width="1122" height="1402">
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ── Contact ── -->
     <section class="section" style="padding-top:var(--space-6);padding-bottom:var(--space-6)">
       <div class="section-narrow text-center">
@@ -674,12 +870,18 @@
     // ── Nav scroll morph ──────────────────────────────────────────
     (function () {
       var nav = document.getElementById('site-nav');
+      var guideBanner = document.querySelector('.guide-cta-banner');
       var THRESHOLD = 20;
       function update() {
         if (window.scrollY > THRESHOLD) {
           nav.classList.add('is-scrolled');
         } else {
           nav.classList.remove('is-scrolled');
+        }
+        if (guideBanner) {
+          var navHeight = nav.getBoundingClientRect().height;
+          var bannerRect = guideBanner.getBoundingClientRect();
+          nav.classList.toggle('over-guide-banner', bannerRect.top < navHeight && bannerRect.bottom > 0);
         }
       }
       window.addEventListener('scroll', update, { passive: true });

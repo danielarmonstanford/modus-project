@@ -497,8 +497,18 @@
       .methodology-pull p { font-size: clamp(1.1rem, 4vw, 1.4rem); }
 
       .guide-cta { padding-bottom: var(--space-8); }
-      .guide-cta-banner { height: auto; aspect-ratio: 1122 / 1402; }
-      .guide-cta-banner img { object-fit:cover; object-position: center; filter:none; padding-top:var(--nav-h,64px); }
+      .guide-cta-banner {
+        height: auto;
+        padding-top: var(--nav-h,64px);
+        background: #100c08;
+      }
+      .guide-cta-banner img {
+        height: auto;
+        padding-top: 0;
+        filter: none;
+      }
+      .guide-cta-banner:hover img,
+      .guide-cta-banner:focus-visible img { transform: none; }
       .guide-cta-banner::after { right: 0.75rem; bottom: 0.75rem; }
       .guide-cta-inner { grid-template-columns: 1fr; gap: var(--space-5); margin-top:var(--space-6); }
       .guide-cta-gallery { grid-template-columns: 1fr; gap:var(--space-2); }

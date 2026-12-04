@@ -121,6 +121,9 @@
 
     /* ── Hero ── */
     .hero-methodology {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       min-height: 62vh;
       display: flex;
       align-items: flex-end;
@@ -128,7 +131,27 @@
       border-bottom: 0.5px solid var(--border);
       background: var(--cream);
     }
+    .hero-methodology::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        url('/assets/images/the-index-command-premium-banner.png') center / auto 100% no-repeat,
+        url('/assets/images/the-index-command-premium-banner.png') center 54% / cover no-repeat;
+      opacity: 0.38;
+      filter: saturate(0.72) sepia(0.08);
+    }
+    .hero-methodology::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg,rgba(240,232,213,0.78) 0%,rgba(240,232,213,0.67) 48%,rgba(240,232,213,0.56) 100%);
+    }
     .hero-methodology-inner {
+      position: relative;
+      z-index: 1;
       max-width: var(--max-content);
       margin: 0 auto;
       width: 100%;
@@ -147,6 +170,15 @@
     }
     @media (max-width: 780px) {
       .hero-methodology-inner { grid-template-columns: 1fr; }
+      .hero-methodology::before {
+        background:
+          url('/assets/images/the-index-command-premium-banner.png') center / auto 100% no-repeat,
+          url('/assets/images/the-index-command-premium-banner.png') center / cover no-repeat;
+        opacity: 0.3;
+      }
+      .hero-methodology::after {
+        background: linear-gradient(180deg,rgba(240,232,213,0.7),rgba(240,232,213,0.62));
+      }
     }
 
     /* ── Axes section ── */

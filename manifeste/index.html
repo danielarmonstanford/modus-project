@@ -412,6 +412,78 @@
       letter-spacing: -0.01em;
     }
 
+    .guide-word {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 0.08em;
+    }
+    .guide-word-link {
+      position: relative;
+      display: inline-block;
+      color: var(--gold);
+      outline: none;
+    }
+    .guide-word-link::after {
+      content: '';
+      position: absolute;
+      left: 0.08em;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.45;
+      transform: scaleX(0.28);
+      transform-origin: left center;
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), opacity 0.25s ease;
+    }
+    .guide-word-link:hover::after,
+    .guide-word-link:focus-visible::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    .guide-word-preview {
+      position: absolute;
+      left: 0.08em;
+      bottom: calc(100% + 0.55rem);
+      z-index: 20;
+      width: min(340px, 72vw);
+      padding: 1.15rem 1.25rem 1.2rem;
+      border: 0.5px solid rgba(212,168,75,0.55);
+      background: rgba(8,7,5,0.96);
+      color: var(--cream);
+      box-shadow: 0 18px 48px rgba(6,8,12,0.22);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.35s cubic-bezier(0.16,1,0.3,1);
+    }
+    .guide-word:hover .guide-word-preview,
+    .guide-word:focus-within .guide-word-preview {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .guide-word-preview strong,
+    .guide-word-preview span { display: block; }
+    .guide-word-preview strong {
+      margin-bottom: 0.45rem;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+    .guide-word-preview span {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-style: normal;
+      line-height: 1.55;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(240,232,213,0.76);
+    }
+
     /* Body paragraphs */
     .manifeste-body p {
       font-family: var(--font-ed);
@@ -641,6 +713,7 @@
         scrollbar-width: none; flex-wrap: nowrap; gap: 1.2rem;
       }
       .nav-links::-webkit-scrollbar { display: none; }
+      .guide-word-preview { display: none; }
     }
     @media(max-width: 480px) {
       .nav-links { gap: 1rem; }
@@ -816,7 +889,7 @@
     <!-- SECTION 4 — The guide -->
     <hr class="gold-rule">
 
-    <h2 class="section-head"><span data-en="MODUS as" data-fr="MODUS comme">MODUS as</span> <em data-en="guide." data-fr="guide.">guide.</em></h2>
+    <h2 class="section-head"><span data-en="MODUS as" data-fr="MODUS comme">MODUS as</span> <em class="guide-word"><a class="guide-word-link" href="/methodology#guide" aria-describedby="guide-word-preview" data-en="guide." data-fr="guide.">guide.</a><span class="guide-word-preview" id="guide-word-preview" role="tooltip"><strong data-en="The Index Luxury System" data-fr="The Index Luxury System">The Index Luxury System</strong><span data-en="Five axes. One consistent standard. Explore the guide." data-fr="Cinq axes. Une norme cohérente. Découvrez le guide.">Five axes. One consistent standard. Explore the guide.</span></span></em></h2>
 
     <p data-en="But this is also an invitation." data-fr="Mais ceci est aussi une invitation.">But this is also an invitation.</p>
 

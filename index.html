@@ -450,127 +450,104 @@
     }
     .side-overlay.open { opacity:1; pointer-events:auto; }
 
-    /* ── Cover ── */
+    /* ── Homepage cover: a printed ivory cover adapted to the web ── */
+    body.homepage { --nav-h:56px; --cover-paper:#F5F1E8; --cover-ink:#171713; --cover-rule:rgba(23,23,19,0.34); }
+    body.homepage .nav {
+      height:var(--nav-h);
+      background:rgba(245,241,232,0.94); border-color:var(--cover-rule);
+      backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    }
+    body.homepage .nav-logo img { height:24px; }
+    body.homepage .nav-link { font-size:11px; letter-spacing:0.12em; color:rgba(23,23,19,0.7); }
+    body.homepage .theme-btn { min-height:36px; padding:4px 11px; font-size:11px; }
+    body.homepage .menu-btn { min-height:36px; }
+    [data-theme="dark"] body.homepage .nav { background:rgba(7,8,12,0.94); border-color:var(--border); }
+    [data-theme="dark"] body.homepage .nav-link { color:var(--text-dim); }
+
     .cover {
-      position:relative; width:100vw;
-      display:grid;
-      grid-template-columns: 110px 1fr 110px;
-      padding-top:var(--nav-h);
+      position:relative; width:100%; min-height:100dvh;
+      padding:calc(var(--nav-h) + clamp(1rem,2.5vw,2rem)) clamp(1rem,3vw,3rem) clamp(1.5rem,3vw,3rem);
+      display:grid; grid-template-columns:minmax(260px,0.34fr) minmax(0,0.66fr);
+      gap:clamp(1.5rem,4vw,5rem); align-items:stretch;
+      background:var(--cover-paper); color:var(--cover-ink);
+      border-bottom:0.5px solid var(--cover-rule);
     }
-
-    .frame-l {
-      background:var(--frame-bg);
-      border-right:0.5px solid var(--border);
-      z-index:5;
-      display:flex; flex-direction:column; align-items:center;
-      padding:2.5rem 0 2.5rem;
+    .cover-copy {
+      min-width:0; display:flex; flex-direction:column; justify-content:space-between;
+      padding:clamp(0.5rem,2vw,1.75rem) 0 0;
     }
-    .frame-date {
-      font-family:var(--font-mono); font-size:14px; letter-spacing:0.22em;
-      text-transform:uppercase; color:var(--text-dim);
-      writing-mode:vertical-rl; transform:rotate(180deg);
-      margin-bottom:auto;
-    }
-    .frame-depts {
-      list-style:none; display:flex; flex-direction:column;
-      gap:1.8rem; align-items:center;
-    }
-    .frame-depts li a {
-      font-family:var(--font-mono); font-size:14px; letter-spacing:0.22em;
-      text-transform:uppercase; color:var(--text-dim);
-      writing-mode:vertical-rl; transform:rotate(180deg);
-      transition:color 0.2s;
-    }
-    .frame-depts li a:hover { color:var(--gold); }
-
-    .frame-r {
-      background:var(--frame-bg);
-      border-left:0.5px solid var(--border);
-      z-index:5;
-      display:flex; flex-direction:column; align-items:center;
-      justify-content:center; padding:2rem 0;
-    }
-    .logo-frame { width:50px; opacity:0.50; display:flex; flex-direction:column; align-items:center; }
-    .logo-svg { width:50px; display:block; }
-    .logo-issue {
-      margin-top:1.8rem;
-      font-family:var(--font-mono); font-size:14px; letter-spacing:0.16em;
-      color:rgba(212,168,75,0.35); text-transform:uppercase;
-      writing-mode:vertical-rl; transform:rotate(180deg);
-    }
-
-    .cover-hero { position:relative; min-height:calc(100svh - var(--nav-h)); }
-
-    /* Full brightness — no filter */
-    .cover-hero img.hero-img {
-      display:block; width:100%; height:auto;
-      object-fit:unset;
-    }
-
-    /* No side screens */
-    .cover-hero::before, .cover-hero::after { display:none; }
-
-    /* Cover video — fades in over the still image once it starts playing;
-       the <img> stays in the DOM underneath as the pre-loader/poster. */
-    .hero-video-wrap {
-      position:absolute; inset:0; z-index:1; overflow:hidden;
-      opacity:0; transition:opacity 1.4s ease;
-      pointer-events:none;
-    }
-    .hero-video-wrap.is-loaded { opacity:1; }
-    .hero-video-wrap iframe {
-      position:absolute; inset:0; width:100%; height:100%; border:0;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-video-wrap { display:none; }
-    }
-
-    /* Only bottom gradient to protect text — no top screen */
-    .hero-overlay {
-      position:absolute; inset:0; z-index:2;
-      background:linear-gradient(to bottom,
-        transparent 0%,
-        transparent 45%,
-        rgba(5,6,10,0.5) 72%,
-        rgba(5,6,10,0.92) 100%);
-    }
-
-    /* Beige logo centred at top of cover image — always visible */
-    .cover-logo {
-      position:absolute;
-      top:2rem; left:50%; transform:translateX(-50%);
-      width:calc(100% - 4rem); height:auto;
-      opacity:0.5; z-index:6;
-      pointer-events:none;
-      display:block;
-    }
-
-    .gold-rule {
-      position:absolute; top:5rem; left:2rem; right:2rem;
-      height:0.5px;
-      background:linear-gradient(to right,var(--gold),transparent);
-      z-index:4; opacity:0.3;
-    }
-    .cover-hed {
-      position:absolute; bottom:3.5rem; left:2.5rem; right:2.5rem;
-      z-index:5;
-    }
+    .cover-copy-main { max-width:34rem; }
+    .cover-hed { position:static; }
     .cover-eyebrow {
-      font-family:var(--font-mono); font-size:14px; letter-spacing:0.28em;
-      color:var(--gold); text-transform:uppercase; margin-bottom:1rem;
+      font-family:var(--font-mono); font-size:11px; letter-spacing:0.24em;
+      color:#866f43; text-transform:uppercase; margin-bottom:clamp(2rem,7vh,5.5rem);
     }
     .cover-title {
       font-family:var(--font-ed);
-      font-size:clamp(4rem,10vw,9rem);
+      font-size:clamp(3.3rem,5.9vw,7.4rem);
       font-weight:400; font-style:italic;
-      color:rgba(255,255,255,0.5); line-height:1.0; letter-spacing:-0.03em;
-      text-shadow:0 2px 60px rgba(0,0,0,0.5); margin-bottom:1.4rem;
+      color:var(--cover-ink); line-height:0.88; letter-spacing:-0.045em;
+      padding-bottom:0.12em; margin-bottom:clamp(2rem,5vh,4rem);
     }
+    .cover-title span { display:block; }
+    .cover-actions { display:flex; align-items:center; flex-wrap:wrap; gap:1rem 1.5rem; }
+    .cover-primary,
+    .cover-guide,
+    .cover-film-trigger {
+      font-family:var(--font-mono); text-transform:uppercase; letter-spacing:0.16em;
+      color:var(--cover-ink); background:transparent; cursor:pointer;
+    }
+    .cover-primary { font-size:12px; padding:0.8rem 0; border:0; border-bottom:1px solid var(--cover-ink); }
+    .cover-guide,
+    .cover-film-trigger { font-size:10px; padding:0.8rem 0; border:0; border-bottom:0.5px solid var(--cover-rule); }
+    .cover-primary:hover, .cover-primary:focus-visible,
+    .cover-guide:hover, .cover-guide:focus-visible,
+    .cover-film-trigger:hover, .cover-film-trigger:focus-visible { border-color:#866f43; color:#6f592e; }
     .cover-deck {
-      font-family:var(--font-mono); font-size:clamp(1rem,1.6vw,1.3rem);
-      letter-spacing:0.16em;
-      color:rgba(240,232,213,0.7); text-transform:uppercase;
-      max-width:100%; line-height:1.55;
+      margin-top:clamp(2.5rem,7vh,5rem); padding-top:1.1rem;
+      border-top:0.5px solid var(--cover-rule);
+      font-family:var(--font-mono); font-size:10px; letter-spacing:0.13em;
+      color:rgba(23,23,19,0.62); text-transform:uppercase; line-height:1.85;
+    }
+    .cover-folio {
+      margin-top:2rem; padding-top:0.9rem; border-top:0.5px solid var(--cover-rule);
+      display:flex; justify-content:space-between; gap:1rem;
+      font-family:var(--font-mono); font-size:9px; letter-spacing:0.18em;
+      text-transform:uppercase; color:rgba(23,23,19,0.52);
+    }
+    .cover-art {
+      position:relative; min-width:0; min-height:calc(100dvh - var(--nav-h) - clamp(3rem,6vw,6rem));
+      display:flex; align-items:center; justify-content:center; overflow:hidden;
+      background:#eee9df; border:0.5px solid rgba(23,23,19,0.14);
+    }
+    .cover-art img.hero-img {
+      display:block; width:100%; height:100%; object-fit:contain; object-position:center;
+    }
+    .hero-video-wrap {
+      position:absolute; inset:0; z-index:2; overflow:hidden; opacity:0;
+      pointer-events:none; background:#05060a; transition:opacity 0.35s ease;
+    }
+    .hero-video-wrap.is-active { opacity:1; pointer-events:auto; }
+    .hero-video-wrap iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .cover-film-close {
+      position:absolute; top:0.75rem; right:0.75rem; z-index:3;
+      min-width:44px; min-height:44px; border:1px solid rgba(255,255,255,0.55);
+      background:rgba(5,6,10,0.72); color:#fff; cursor:pointer;
+      font-family:var(--font-mono); font-size:10px; letter-spacing:0.12em; text-transform:uppercase;
+    }
+    [data-theme="dark"] body.homepage .cover { background:var(--bg); color:var(--text); border-color:var(--border); }
+    [data-theme="dark"] body.homepage .cover-title,
+    [data-theme="dark"] body.homepage .cover-primary,
+    [data-theme="dark"] body.homepage .cover-guide,
+    [data-theme="dark"] body.homepage .cover-film-trigger { color:var(--text); }
+    [data-theme="dark"] body.homepage .cover-primary,
+    [data-theme="dark"] body.homepage .cover-guide,
+    [data-theme="dark"] body.homepage .cover-film-trigger { border-color:var(--border); }
+    [data-theme="dark"] body.homepage .cover-deck,
+    [data-theme="dark"] body.homepage .cover-folio { color:var(--text-dim); border-color:var(--border); }
+    [data-theme="dark"] body.homepage .cover-art { background:var(--bg2); border-color:var(--border); }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-video-wrap { transition:none; }
     }
 
     /* ── Departments grid ── */
@@ -641,9 +618,24 @@
     @media(max-width:768px) {
       html { font-size:20px; }
       /* Cover mobile */
-      .cover-title { font-size: clamp(2.6rem, 11vw, 4.5rem); line-height: 1.05; }
-      .cover-deck { font-size:14px; letter-spacing: 0.18em; line-height: 1.6; }
-      .cover-eyebrow { font-size:14px; letter-spacing: 0.22em; }
+      body.homepage .nav { height:56px; }
+      body.homepage .nav-links { display:none; }
+      .cover {
+        grid-template-columns:1fr; min-height:0; gap:0;
+        padding:calc(var(--nav-h) + 1rem) 0 0;
+      }
+      .cover-art { order:1; min-height:0; border-width:0 0 0.5px; background:#eee9df; }
+      .cover-art img.hero-img { width:100%; height:auto; object-fit:unset; }
+      .cover-copy { order:2; padding:2rem 1.25rem 1.5rem; }
+      .cover-copy-main { max-width:none; }
+      .cover-eyebrow { font-size:10px; letter-spacing:0.2em; margin-bottom:1.5rem; }
+      .cover-title { font-size:clamp(3.1rem,16vw,4.7rem); line-height:0.92; margin-bottom:1.75rem; }
+      .cover-actions { display:grid; grid-template-columns:1fr; gap:0; align-items:start; }
+      .cover-primary, .cover-guide, .cover-film-trigger { width:max-content; font-size:11px; min-height:48px; }
+      .cover-guide { order:2; }
+      .cover-film-trigger { order:3; }
+      .cover-deck { margin-top:2rem; font-size:10px; line-height:1.75; }
+      .cover-folio { margin-top:1.5rem; font-size:9px; }
       .dept-index-label, .dept-index-class { font-size:14px; }
 
       .nav { padding:0 0.5rem 0 0; }
@@ -652,19 +644,11 @@
       .nav-links { display:flex; flex:1 1 0; min-width:0; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; flex-wrap:nowrap; gap:1.2rem; }
       .nav-links::-webkit-scrollbar { display:none; }
 
-      .cover {
-        grid-template-columns:1fr;
-        min-height:100svh;
-      }
-      .frame-l, .frame-r { display:none; }
-      .cover-logo { width:calc(100% - 2.5rem); height:auto; top:1.5rem; }
-      .gold-rule { left:1.25rem; right:1.25rem; top:4rem; }
-      .cover-hed { bottom:2rem; left:1.25rem; right:1.25rem; }
-
       .depts { padding:3rem 1.25rem; }
       .depts-label { font-size:14px; letter-spacing:0.2em; margin-bottom:1.5rem; }
-      .depts-grid { grid-template-columns:1fr; gap:1px; background:var(--border); }
-      .dept-card { padding:1.8rem 1.25rem; }
+      .depts-grid { grid-template-columns:minmax(0,1fr); gap:1px; background:var(--border); }
+      .depts-grid, .dept-card { min-width:0; }
+      .dept-card { padding:1.8rem 1.25rem; overflow-wrap:anywhere; }
       .dept-num { font-size:14px; margin-bottom:0.7rem; }
       .dept-name { font-size:1.8rem; line-height:1.05; margin-bottom:0.8rem; }
       .dept-desc { font-size:14px; line-height:1.85; letter-spacing:0.08em; }
@@ -676,6 +660,10 @@
       .side-menu { padding:3rem 2rem 1.5rem; overflow-y:auto; }
       .side-menu-label { margin-bottom:1rem; }
       .side-menu-nav a { font-size:1.4rem; padding:0.22rem 0; }
+      body.homepage footer > div:first-child > div:last-child {
+        width:100%; min-width:0; flex-wrap:wrap; justify-content:flex-start;
+      }
+      body.homepage footer > div:first-child > div:last-child a { white-space:normal; overflow-wrap:anywhere; }
     }
   </style>
   <!-- AI agent discoverability -->
@@ -700,7 +688,7 @@
   <meta name="twitter:image" content="https://res.cloudinary.com/dno3ruh4b/image/upload/f_auto,q_auto,w_1200/Khalumia_Fortune_D80_6035_fxajcu.jpg">
 
 </head>
-<body>
+<body class="homepage">
 
   <!-- Side menu -->
   <div class="side-overlay" id="sideOverlay"></div>
@@ -757,29 +745,17 @@
   </nav>
 
   <div class="cover" role="banner" aria-label="MODUS Issue No. 1 Cover">
-
-    <div class="frame-l">
-      <span class="frame-date">Issue No. 01 · 2026</span>
-      <ul class="frame-depts">
-        <li><a href="/atelier">Atelier</a></li>
-        <li><a href="/decover">Décover</a></li>
-        <li><a href="/terrain">Terrain</a></li>
-        <li><a href="/figures">Figures</a></li>
-        <li><a href="/objects">Objects</a></li>
-      </ul>
-    </div>
-
-    <div class="cover-hero">
-      <img class="hero-img" src="https://res.cloudinary.com/dno3ruh4b/image/upload/f_auto,q_auto,w_1400/Khalumia_Fortune_D80_6035_fxajcu.jpg" alt="MODUS Issue No. 1 — Khalumia Fortune" />
-      <div class="hero-video-wrap" id="heroVideoWrap">
-        <iframe id="heroVideoFrame" src="https://player.vimeo.com/video/1222059704?background=1&autoplay=1&loop=1&muted=1&app_id=122963" allow="autoplay; fullscreen" title="MODUS cover video"></iframe>
-      </div>
-      <div class="hero-overlay"></div>
-      <img class="cover-logo" src="/assets/images/modus-logo-beige.png" alt="MODUS" />
-      <div class="gold-rule"></div>
-      <div class="cover-hed">
-        <p class="cover-eyebrow" data-en="Taste Intelligence · Issue No. 1 · 2026" data-fr="Intelligence du goût · Numéro 1 · 2026">Taste Intelligence · Issue No. 1 · 2026</p>
-        <h1 class="cover-title"><span style="display:block" data-en="The Body." data-fr="Le Corps.">The Body.</span><span style="display:block" data-en="The Machine." data-fr="La Machine.">The Machine.</span><span style="display:block" data-en="The Room." data-fr="La Chambre.">The Room.</span></h1>
+    <section class="cover-copy" aria-labelledby="cover-title">
+      <div class="cover-copy-main">
+        <div class="cover-hed">
+          <p class="cover-eyebrow" data-en="Taste Intelligence · Issue No. 1 · 2026" data-fr="Intelligence du goût · Numéro 1 · 2026">Taste Intelligence · Issue No. 1 · 2026</p>
+          <h1 class="cover-title" id="cover-title"><span data-en="The Body." data-fr="Le Corps.">The Body.</span><span data-en="The Machine." data-fr="La Machine.">The Machine.</span><span data-en="The Room." data-fr="La Chambre.">The Room.</span></h1>
+          <div class="cover-actions">
+            <a class="cover-primary" href="/contents" data-en="Read Issue 01 →" data-fr="Lire le numéro 01 →">Read Issue 01 →</a>
+            <a class="cover-guide" href="/methodology#guide" data-en="Get the Index guide" data-fr="Découvrir le guide Index">Get the Index guide</a>
+            <button class="cover-film-trigger" id="coverFilmTrigger" type="button" data-en="View cover film" data-fr="Voir le film de couverture">View cover film</button>
+          </div>
+        </div>
         <p class="cover-deck">
           <span style="display:block">FIGURES · Health is Luxury</span>
           <span style="display:block">OBJECTS · Porsche 911 S/T</span>
@@ -787,22 +763,16 @@
           <span style="display:block">DÉCOVER · FASCINASIA — 49.5 / 50</span>
         </p>
       </div>
-    </div>
+      <p class="cover-folio"><span>Montréal</span><span>No. 01 · 2026</span></p>
+    </section>
 
-    <div class="frame-r">
-      <div class="logo-frame" aria-label="MODUS">
-        <svg viewBox="0 0 50 240" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
-          <text x="25" y="34" text-anchor="middle" font-family="'DM Mono',monospace" font-size="14" letter-spacing="2" fill="#F0E8D5">M</text>
-          <text x="25" y="68" text-anchor="middle" font-family="'DM Mono',monospace" font-size="14" letter-spacing="2" fill="#F0E8D5">O</text>
-          <text x="25" y="102" text-anchor="middle" font-family="'DM Mono',monospace" font-size="14" letter-spacing="2" fill="#F0E8D5">D</text>
-          <text x="25" y="136" text-anchor="middle" font-family="'DM Mono',monospace" font-size="14" letter-spacing="2" fill="#F0E8D5">U</text>
-          <text x="25" y="170" text-anchor="middle" font-family="'DM Mono',monospace" font-size="14" letter-spacing="2" fill="#F0E8D5">S</text>
-          <circle cx="25" cy="200" r="2" fill="#D4A84B" opacity="0.7"/>
-        </svg>
+    <figure class="cover-art">
+      <img class="hero-img" src="https://res.cloudinary.com/dno3ruh4b/image/upload/f_auto,q_auto,w_1400/Khalumia_Fortune_D80_6035_fxajcu.jpg" alt="Khalumia Fortune for MODUS Issue No. 1" />
+      <div class="hero-video-wrap" id="heroVideoWrap">
+        <iframe id="heroVideoFrame" src="about:blank" data-src="https://player.vimeo.com/video/1222059704?autoplay=1&loop=1&muted=0&app_id=122963" allow="autoplay; fullscreen" title="MODUS cover film"></iframe>
+        <button class="cover-film-close" id="coverFilmClose" type="button" aria-label="Close cover film" data-en="Close" data-fr="Fermer">Close</button>
       </div>
-      <span class="logo-issue">No. 01 · 2026</span>
-    </div>
-
+    </figure>
   </div>
 
   <section class="depts">
@@ -973,12 +943,21 @@
     overlay.addEventListener('click', closeMenu);
     document.addEventListener('keydown', function(e) { if(e.key === 'Escape') closeMenu(); });
 
-    // Cover video — crossfade in over the still image once the player loads
+    // Cover film is loaded only after an explicit user action.
     var videoWrap = document.getElementById('heroVideoWrap');
     var videoFrame = document.getElementById('heroVideoFrame');
-    if (videoWrap && videoFrame && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      videoFrame.addEventListener('load', function() {
-        setTimeout(function() { videoWrap.classList.add('is-loaded'); }, 400);
+    var filmTrigger = document.getElementById('coverFilmTrigger');
+    var filmClose = document.getElementById('coverFilmClose');
+    if (videoWrap && videoFrame && filmTrigger && filmClose) {
+      filmTrigger.addEventListener('click', function() {
+        if (videoFrame.getAttribute('src') === 'about:blank') videoFrame.setAttribute('src', videoFrame.dataset.src);
+        videoWrap.classList.add('is-active');
+        filmClose.focus();
+      });
+      filmClose.addEventListener('click', function() {
+        videoWrap.classList.remove('is-active');
+        videoFrame.setAttribute('src', 'about:blank');
+        filmTrigger.focus();
       });
     }
   })();

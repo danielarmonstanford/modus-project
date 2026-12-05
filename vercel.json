@@ -2,6 +2,13 @@
   "version": 2,
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/mythology",
+      "destination": "/methodology",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/llms.txt",

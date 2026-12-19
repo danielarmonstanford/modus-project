@@ -7,6 +7,16 @@
       "source": "/mythology",
       "destination": "/methodology",
       "permanent": true
+    },
+    {
+      "source": "/issue/1",
+      "destination": "/issue-1",
+      "permanent": true
+    },
+    {
+      "source": "/www.modus.gallery",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [

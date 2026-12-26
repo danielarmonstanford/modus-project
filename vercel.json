@@ -9,6 +9,46 @@
       "permanent": true
     },
     {
+      "source": "/acquire/attend",
+      "destination": "https://www.ascensionsenses.com/join",
+      "permanent": true
+    },
+    {
+      "source": "/acquire/facilitate",
+      "destination": "https://www.ascensionsenses.com/en/facilitate",
+      "permanent": true
+    },
+    {
+      "source": "/acquire/partner",
+      "destination": "https://www.ascensionsenses.com/partners/sponsorship",
+      "permanent": true
+    },
+    {
+      "source": "/acquire/sponsor",
+      "destination": "https://www.ascensionsenses.com/partners/sponsorship",
+      "permanent": true
+    },
+    {
+      "source": "/acquire/media",
+      "destination": "https://www.ascensionsenses.com/partners/sponsorship",
+      "permanent": true
+    },
+    {
+      "source": "/seance/heal-your-soul",
+      "destination": "/seance/ascension",
+      "permanent": true
+    },
+    {
+      "source": "/ascension",
+      "destination": "https://www.ascensionsenses.com/",
+      "permanent": true
+    },
+    {
+      "source": "/ascension/partners/:path*",
+      "destination": "https://www.ascensionsenses.com/partners/sponsorship",
+      "permanent": true
+    },
+    {
       "source": "/issue/1",
       "destination": "/issue-1",
       "permanent": true

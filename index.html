@@ -695,6 +695,37 @@
       }
       body.homepage footer > div:first-child > div:last-child a { white-space:normal; overflow-wrap:anywhere; }
     }
+
+    /* Editorial issue explorer — frictionless motion, quiet print-like rules. */
+    body.homepage { --issue-rule:rgba(23,23,19,.18); --issue-accent:#786038; }
+    [data-theme="dark"] body.homepage { --issue-rule:rgba(234,228,216,.20); --issue-accent:#d4a84b; }
+    .nav-reading-progress { position:absolute; left:0; bottom:-1px; width:100%; height:2px; pointer-events:none; z-index:1; }
+    .nav-reading-progress span { display:block; height:100%; background:var(--issue-accent); transform:scaleX(0); transform-origin:left center; }
+    .cover-deck a { display:block; width:fit-content; padding:.1rem 0; color:inherit; transition:color .2s; }
+    .cover-deck a:hover, .cover-deck a:focus-visible { color:var(--issue-accent); text-decoration:underline; text-underline-offset:4px; }
+    .issue-header { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:2rem; }
+    .issue-header .depts-label { margin-bottom:0; color:var(--issue-accent); }
+    .issue-guide-link { font:400 11px/1.5 var(--font-mono); text-transform:uppercase; letter-spacing:.12em; border-bottom:1px solid var(--issue-rule); padding:.65rem 0; color:var(--text); }
+    .issue-guide-link:hover, .issue-guide-link:focus-visible { border-color:var(--issue-accent); color:var(--issue-accent); }
+    .depts-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--issue-rule); border:1px solid var(--issue-rule); }
+    .dept-card { position:relative; display:flex; flex-direction:column; min-width:0; padding:clamp(1.4rem,2.4vw,2.4rem); overflow-wrap:anywhere; transition:background .22s ease; }
+    .dept-card:focus-visible { outline:2px solid var(--issue-accent); outline-offset:-2px; }
+    .dept-card .dept-index { flex-wrap:wrap; gap:.45rem .8rem; }
+    .dept-card .dept-index-label, .dept-card .dept-index-class { font-size:11px; letter-spacing:.13em; }
+    .dept-card .dept-index-label { color:var(--issue-accent); }
+    .dept-card .dept-score { color:var(--issue-accent); }
+    .issue-visual { aspect-ratio: 16/10; overflow:hidden; margin:0 0 1.45rem; background:var(--bg2); display:grid; place-items:center; }
+    .issue-visual img { display:block; width:100%; height:100%; min-height:0; object-fit:contain; transition:transform .5s cubic-bezier(.2,.7,.2,1); }
+    .dept-card .dept-name { transition:color .2s ease; }
+    .issue-arrow { margin-top:auto; padding-top:1.4rem; font:400 11px/1.4 var(--font-mono); letter-spacing:.11em; text-transform:uppercase; color:var(--issue-accent); display:flex; align-items:center; justify-content:space-between; }
+    .issue-arrow i { font-style:normal; display:inline-block; transition:transform .3s cubic-bezier(.2,.7,.2,1); }
+    @media (hover:hover) and (pointer:fine) { .dept-card:hover .issue-arrow i { transform:translateX(4px); } .dept-card:hover .issue-visual img { transform:scale(1.025); } }
+    .dept-card:focus-visible .issue-arrow i { transform:translateX(4px); }
+    @keyframes issue-arrive { from { transform:translateY(9px); opacity:.84; } to { transform:translateY(0); opacity:1; } }
+    .dept-card.issue-in-view { animation:issue-arrive .55s cubic-bezier(.2,.7,.2,1) both; }
+    @media (min-width:769px) and (max-width:1040px) { .depts-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:768px) { .depts-grid { grid-template-columns:minmax(0,1fr); } .issue-header { margin-bottom:1.4rem; } .dept-card { padding:1.3rem 1rem; } .issue-visual { margin-bottom:1rem; } .cover-deck a { min-height:30px; display:flex; align-items:center; } }
+    @media(prefers-reduced-motion:reduce) { .dept-card, .dept-card.issue-in-view, .issue-visual img, .issue-arrow i, .cover-deck a { animation:none; transition:none; transform:none; } }
   </style>
   <!-- AI agent discoverability -->
   <meta name="llms" content="https://modus.gallery/llms.txt">
@@ -746,6 +777,7 @@
   </div>
 
   <nav class="nav">
+    <div class="nav-reading-progress" aria-hidden="true"><span id="issueProgress"></span></div>
     <div class="nav-left">
       <button class="menu-btn" id="menuBtn" aria-label="Open menu">
         <span></span><span></span><span></span>
@@ -787,10 +819,10 @@
           </div>
         </div>
         <p class="cover-deck">
-          <span style="display:block">FIGURES · Health is Luxury</span>
-          <span style="display:block">OBJECTS · Porsche 911 S/T</span>
-          <span style="display:block">TERRAIN · Amanwella Tangalle</span>
-          <span style="display:block">DÉCOVER · FASCINASIA — 49.5 / 50</span>
+          <a href="/figures">FIGURES · Health is Luxury</a>
+          <a href="/objects">OBJECTS · Porsche 911 S/T</a>
+          <a href="/terrain">TERRAIN · Amanwella Tangalle</a>
+          <a href="/decover">DÉCOVER · FASCINASIA — 49.5 / 50</a>
         </p>
       </div>
       <p class="cover-folio"><span>Montréal</span><span>No. 01 · 2026</span></p>
@@ -806,35 +838,46 @@
   </div>
 
   <section class="depts">
-    <p class="depts-label">This Issue</p>
+    <div class="issue-header">
+      <p class="depts-label" data-en="This Issue" data-fr="Dans ce numéro">This Issue</p>
+      <a class="issue-guide-link" href="/methodology#guide" data-en="Train your eye · Explore the Index guide →" data-fr="Éduquez votre regard · Découvrir le guide Index →">Train your eye · Explore the Index guide →</a>
+    </div>
     <div class="depts-grid">
       <a href="/objects" class="dept-card">
+        <figure class="issue-visual" aria-hidden="true"><img src="https://res.cloudinary.com/dno3ruh4b/image/upload/f_auto,q_auto,w_720/porsche-911-st-rear.jpg" alt="" loading="lazy" decoding="async"></figure>
         <p class="dept-num">01 —</p>
         <p class="dept-name">Objects</p>
         <p class="dept-desc">Porsche 911 S/T · GT3 S/C World Premiere<br>The only manual. The first open-air GT3.</p>
         <p class="dept-index"><span class="dept-index-label">MODUS Index</span><span class="dept-index-class">Icon</span></p>
         <p class="dept-score" aria-label="MODUS Index score 48 out of 50" data-modus-index="48" data-modus-max="50" data-modus-class="ICON">48<span class="of"> / 50</span></p>
+        <span class="issue-arrow" aria-hidden="true"><span data-en="Explore" data-fr="Découvrir">Explore</span><i>↗</i></span>
       </a>
       <a href="/figures" class="dept-card">
+        <figure class="issue-visual" aria-hidden="true"><img src="https://res.cloudinary.com/dno3ruh4b/image/upload/f_auto,q_auto,w_720/Gabriela_Warrior_D80_1857_ybwbj7.jpg" alt="" loading="lazy" decoding="async"></figure>
         <p class="dept-num">02 —</p>
         <p class="dept-name">Figures</p>
         <p class="dept-desc">Gabriella Warrior · Fine Art Editorial<br>The body as the first object.</p>
         <p class="dept-index"><span class="dept-index-label">MODUS Index</span><span class="dept-index-class">Significant</span></p>
         <p class="dept-score" aria-label="MODUS Index score 47 out of 50" data-modus-index="47" data-modus-max="50" data-modus-class="SIGNIFICANT">47<span class="of"> / 50</span></p>
+        <span class="issue-arrow" aria-hidden="true"><span data-en="Explore" data-fr="Découvrir">Explore</span><i>↗</i></span>
       </a>
       <a href="/terrain" class="dept-card">
+        <figure class="issue-visual" aria-hidden="true"><img src="https://res.cloudinary.com/dno3ruh4b/image/upload/f_auto,q_auto,w_720/v1786729053/Screen_Shot_2026-08-14_at_1.37.26_PM_hjb3wm.png" alt="" loading="lazy" decoding="async"></figure>
         <p class="dept-num">03 —</p>
         <p class="dept-name">Terrain</p>
         <p class="dept-desc">Amanwella Tangalle · Nosara Series<br>Sri Lanka. Costa Rica. Light and water.</p>
         <p class="dept-index"><span class="dept-index-label">MODUS Index</span><span class="dept-index-class">Significant</span></p>
         <p class="dept-score" aria-label="MODUS Index score 46 out of 50" data-modus-index="46" data-modus-max="50" data-modus-class="SIGNIFICANT">46<span class="of"> / 50</span></p>
+        <span class="issue-arrow" aria-hidden="true"><span data-en="Explore" data-fr="Découvrir">Explore</span><i>↗</i></span>
       </a>
       <a href="/space" class="dept-card">
+        <figure class="issue-visual" aria-hidden="true"><img src="https://res.cloudinary.com/dno3ruh4b/image/upload/f_auto,q_auto,w_720/v1777553333/Stanford-Brasilia-32_full-Space_neqp0o.jpg" alt="" loading="lazy" decoding="async"></figure>
         <p class="dept-num">04 —</p>
         <p class="dept-name">Space</p>
         <p class="dept-desc">Brasília · Architecture of Intent<br>Niemeyer. Costa. Exchanging Glances.</p>
         <p class="dept-index"><span class="dept-index-label">MODUS Index</span><span class="dept-index-class">Icon</span></p>
         <p class="dept-score" aria-label="MODUS Index score 48 out of 50" data-modus-index="48" data-modus-max="50" data-modus-class="ICON">48<span class="of"> / 50</span></p>
+        <span class="issue-arrow" aria-hidden="true"><span data-en="Explore" data-fr="Découvrir">Explore</span><i>↗</i></span>
       </a>
       <a href="/figures" class="dept-card">
         <div class="dept-index">
@@ -844,13 +887,16 @@
         <p class="dept-desc">Sea of Dunes · Fine Art Photography · Brazil<br>Solo exhibition invitation — MIS São Paulo</p>
         <p class="dept-score" aria-label="MODUS Index score 50 out of 50" data-modus-index="50" data-modus-max="50" data-modus-class="CANON">50<span class="of"> / 50</span></p>
         <p style="font-family:var(--font-mono);font-size:14px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-dim);margin-top:0.6rem">Cleber Papa · Cultural Director · MIS</p>
+        <span class="issue-arrow" aria-hidden="true"><span data-en="Explore" data-fr="Découvrir">Explore</span><i>↗</i></span>
       </a>
       <a href="/decover" class="dept-card">
+        <figure class="issue-visual" aria-hidden="true"><img src="https://res.cloudinary.com/dno3ruh4b/image/upload/f_auto,q_auto,w_720/FASCINASIA-Art-tiles_web-page_e3vljy.jpg" alt="" loading="lazy" decoding="async"></figure>
         <p class="dept-num">05 —</p>
         <p class="dept-name">Décover</p>
         <p class="dept-desc">FASCINASIA · Mixed Media Originals<br>MODUS Index 49.5 / 50. Solo exhibition invited by MIS São Paulo — Cleber Papa, Cultural Director, 2019. Ongoing.</p>
         <p class="dept-index"><span class="dept-index-label">MODUS Index</span><span class="dept-index-class">Canon</span></p>
         <p class="dept-score" aria-label="MODUS Index score 49.5 out of 50" data-modus-index="49.5" data-modus-max="50" data-modus-class="CANON">49.5<span class="of"> / 50</span></p>
+        <span class="issue-arrow" aria-hidden="true"><span data-en="Explore" data-fr="Découvrir">Explore</span><i>↗</i></span>
       </a>
       <a href="/figures" class="dept-card">
         <div class="dept-index">
@@ -860,6 +906,7 @@
         <p class="dept-desc">Exchanging Glances — MIS São Paulo · Rated by Cultural Director Cleber Papa</p>
         <p class="dept-score" aria-label="MODUS Index score 49 out of 50, rated by Cleber Papa, Cultural Director of MIS São Paulo" data-modus-index="49" data-modus-max="50" data-modus-class="ICON">49<span class="of"> / 50</span></p>
         <p style="font-family:var(--font-mono);font-size:14px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-dim);margin-top:0.6rem">Cleber Papa · Cultural Director · MIS</p>
+        <span class="issue-arrow" aria-hidden="true"><span data-en="Explore" data-fr="Découvrir">Explore</span><i>↗</i></span>
       </a>
       <a href="/last-word" class="dept-card">
         <p class="dept-num">06 —</p>
@@ -867,6 +914,7 @@
         <p class="dept-desc">A-List or Forgettable. No middle ground.<br>Daniel Stanford's unfiltered verdicts.</p>
         <p class="dept-index"><span class="dept-index-label">Editorial Opinion</span><span class="dept-index-class">Unscored</span></p>
         <p class="dept-score" aria-label="Editorial opinion section, not scored">A-List<span class="of"> or not</span></p>
+        <span class="issue-arrow" aria-hidden="true"><span data-en="Explore" data-fr="Découvrir">Explore</span><i>↗</i></span>
       </a>
     <!-- Index Authorities -->
     <div style="grid-column:1/-1;background:var(--bg);padding:2.5rem 2rem;margin-top:0;border-top:0.5px solid var(--border);">
@@ -914,6 +962,7 @@
         <p class="dept-desc">Reader · Private · Black<br>Three tiers. The Black tier is invitation only.</p>
         <p class="dept-index"><span class="dept-index-label">Membership</span><span class="dept-index-class">Now Open</span></p>
         <p class="dept-score" aria-label="Membership opens 2026">2026<span class="of"> →</span></p>
+        <span class="issue-arrow" aria-hidden="true"><span data-en="Explore" data-fr="Découvrir">Explore</span><i>↗</i></span>
       </a>
     </div>
   </section>
@@ -972,6 +1021,33 @@
     menuClose.addEventListener('click', closeMenu);
     overlay.addEventListener('click', closeMenu);
     document.addEventListener('keydown', function(e) { if(e.key === 'Escape') closeMenu(); });
+
+    // Reading progress is purely visual and never intercepts navigation.
+    var progress = document.getElementById('issueProgress');
+    if (progress) {
+      var progressQueued = false;
+      function updateIssueProgress() {
+        progressQueued = false;
+        var length = document.documentElement.scrollHeight - window.innerHeight;
+        var value = length > 0 ? Math.max(0, Math.min(1, window.scrollY / length)) : 0;
+        progress.style.transform = 'scaleX(' + value + ')';
+      }
+      function queueIssueProgress() { if (!progressQueued) { progressQueued = true; requestAnimationFrame(updateIssueProgress); } }
+      window.addEventListener('scroll', queueIssueProgress, {passive:true});
+      window.addEventListener('resize', queueIssueProgress, {passive:true});
+      window.addEventListener('load', queueIssueProgress, {once:true});
+      queueIssueProgress();
+    }
+    if ('IntersectionObserver' in window && window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var issueObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('issue-in-view');
+          issueObserver.unobserve(entry.target);
+        });
+      }, {threshold:.08});
+      document.querySelectorAll('.dept-card').forEach(function(card) { issueObserver.observe(card); });
+    }
 
     // Cover film is loaded only after an explicit user action.
     var videoWrap = document.getElementById('heroVideoWrap');

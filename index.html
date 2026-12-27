@@ -640,8 +640,18 @@
     @media(max-width:768px) {
       html { font-size:20px; }
       /* Cover mobile */
-      body.homepage .nav { height:56px; }
-      body.homepage .nav-links { display:none; }
+      body.homepage .nav {
+        height:56px;
+        padding:0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+        gap:8px;
+      }
+      body.homepage .menu-btn {
+        width:48px; min-height:48px; padding:0; align-items:center;
+      }
+      body.homepage .nav-links { padding:0 8px; }
+      body.homepage .nav-link {
+        flex:none; white-space:nowrap; display:flex; align-items:center; min-height:44px;
+      }
       .cover {
         grid-template-columns:1fr; min-height:0; gap:0;
         padding:calc(var(--nav-h) + 1rem) 0 0;
@@ -660,8 +670,6 @@
       .cover-folio { margin-top:1.5rem; font-size:9px; }
       .dept-index-label, .dept-index-class { font-size:14px; }
 
-      .nav { padding:0 0.5rem 0 0; }
-      .menu-btn { padding:8px 2px 8px 0; }
       .nav-logo img { margin-left:2px; }
       .nav-links { display:flex; flex:1 1 0; min-width:0; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; flex-wrap:nowrap; gap:1.2rem; }
       .nav-links::-webkit-scrollbar { display:none; }
@@ -888,7 +896,7 @@
       </div>
       <div style="margin-top:2rem;padding-top:1.5rem;border-top:0.5px solid var(--border)">
         <p style="font-family:var(--font-mono);font-size:14px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem">Available Through</p>
-        <div style="display:flex;flex-wrap:wrap;gap:2.5rem">
+        <div style="display:flex;flex-wrap:wrap;gap:2.5rem;overflow-wrap:anywhere">
           <a href="https://www.galerie203.com/danielstanford" target="_blank" rel="noopener noreferrer" style="text-decoration:none">
             <p style="font-family:var(--font-display);font-weight:400;font-size:clamp(15px,1.7vw,19px);color:var(--text);margin-bottom:3px">Galerie 203, Montréal</p>
             <p style="font-family:var(--font-mono);font-size:14px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dim)">Commercial gallery representation &middot; galerie203.com/danielstanford</p>

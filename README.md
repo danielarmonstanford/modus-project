@@ -31,4 +31,4 @@ GoDaddy DNS: CNAME `@` → `cname.vercel-dns.com`
 
 Stanford Emporium Inc.  
 Daniel Stanford, Founder & Editor-in-Chief  
-editorial@modus.gallery
+daniel@stanfordemporium.com

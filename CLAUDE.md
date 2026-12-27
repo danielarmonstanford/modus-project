@@ -587,7 +587,7 @@ Do not build SEERKA pages inside the MODUS domain. Keep the referral link clean 
 
 ## Contact & Inquiry Addresses (use in copy and mailto links)
 
-- Editorial: `editorial@modus.gallery`
+- Editorial: `daniel@stanfordemporium.com`
 - Partnerships & Authority Placement: `partners@modus.gallery`
 - Collections (art sales): `collections@modus.gallery`
 - General: `hello@modus.gallery`

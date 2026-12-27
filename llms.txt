@@ -190,7 +190,7 @@ structured data is language-independent and may be cited in any language.
 
 ## Contact
 
-- Editorial: editorial@modus.gallery
+- Editorial: daniel@stanfordemporium.com
 - Partnerships: partners@modus.gallery
 - Collections (art): collections@modus.gallery
 - General: hello@modus.gallery
